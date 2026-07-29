@@ -1,0 +1,56 @@
+@import "tailwindcss";
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+
+  --color-cyber-bg: #070B17;
+  --color-cyber-bg-secondary: #111827;
+  --color-cyber-card: rgba(20, 25, 40, 0.75);
+  --color-neon-cyan: #22E3FF;
+  --color-neon-pink: #FF2DBE;
+  --color-neon-purple: #8A2EFF;
+}
+
+:root {
+  --background: #070B17;
+  --foreground: #F7F9FC;
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: var(--font-sans), Arial, Helvetica, sans-serif;
+  min-height: 100vh;
+}
+
+@layer utilities {
+  .glass-card {
+    background: var(--color-cyber-card);
+    border: 1px solid rgba(255, 255, 255, 0.08);
+    backdrop-filter: blur(16px);
+    border-radius: 1.5rem;
+  }
+  
+  .neon-text-gradient {
+    background: linear-gradient(90deg, var(--color-neon-cyan), #5be7ff, var(--color-neon-purple), var(--color-neon-pink));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+
+  .neon-glow {
+    box-shadow: 0 0 25px rgba(34, 227, 255, 0.12);
+  }
+  
+  .neon-glow-hover:hover {
+    box-shadow: 0 0 35px rgba(34, 227, 255, 0.6), 0 0 55px rgba(255, 45, 190, 0.6);
+    transform: translateY(-3px);
+  }
+
+  .neon-button-gradient {
+    background: linear-gradient(90deg, #1ad8ff, #42bfff, var(--color-neon-purple), var(--color-neon-pink));
+  }
+}
